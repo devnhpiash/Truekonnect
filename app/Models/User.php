@@ -22,6 +22,18 @@ class User extends Authenticatable implements JWTSubject
         'name',
         'email',
         'password',
+        'phone',
+        'role',
+        'status',
+        'referral_id',
+        'referral_code',
+        'balance',
+        'country_id',
+        'verification_by',
+        'rejection_reason',
+        'otp',
+        'otp_expires_at',
+        'avatar'
     ];
 
     /**
@@ -54,7 +66,9 @@ class User extends Authenticatable implements JWTSubject
 
     public function getJWTCustomClaims()
     {
-        return [];
+        return [
+            'role'=>$this->role,
+        ];
     }
 
 }

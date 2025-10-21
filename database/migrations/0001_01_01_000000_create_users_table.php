@@ -15,7 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name')->unique();
             $table->string('dial_code', 10);
-            $table->string('flag')->nullable(); // Prefer string for URL or asset path
+            $table->string('flag')->nullable();
+            $table->decimal('token_rate',10,3);
+            $table->string('currency_code'); 
             $table->timestamps();
         });
         Schema::create('users', function (Blueprint $table) {
@@ -29,11 +31,15 @@ return new class extends Migration
             $table->enum('role', ['performer', 'brand', 'reviewer', 'admin'])->default('performer');
             $table->enum('status', ['active', 'banned']) ->default('active');
             $table->foreignId('referral_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('referral_code')->unique();
+            $table->string('referral_code')->nullable()->unique();
             $table->decimal('balance', 12, 2)->default(0);
+            $table->enum('withdrawal_status',[1,0])->default(0);
             $table->foreignId('country_id')->nullable()->constrained('countries')->nullOnDelete();
             $table->foreignId('verification_by')->nullable()->constrained('users')->nullOnDelete();
             $table->text('rejection_reason')->nullable();
+            $table->text('otp')->nullable();
+            $table->text('otp_expires_at')->nullable();
+            $table->text('avatar')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
@@ -51,7 +57,6 @@ return new class extends Migration
             $table->integer('last_activity')->index();
         });
     }
-
     /**
      * Reverse the migrations.
      */

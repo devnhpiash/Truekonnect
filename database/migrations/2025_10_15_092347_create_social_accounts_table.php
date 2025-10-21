@@ -15,10 +15,13 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('sm_id')->constrained('social_media')->onDelete('cascade');
-            $table->string('profile_link')->nullable();
+            $table->string('profile_name')->nullable();
+            $table->string('profile_image')->nullable();
+            $table->string('note')->nullable();
             $table->foreignId('verification_by')->nullable()->constrained('users')->onDelete('set null');
             $table->timestamp('verified_at')->nullable();
-            $table->timestamp('rejection_reason')->nullable();
+            $table->enum('status',['pending','verified','rejected'])->nullable();
+            $table->text('rejection_reason')->nullable();
             $table->timestamps();
         });
     }

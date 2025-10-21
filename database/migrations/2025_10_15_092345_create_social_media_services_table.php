@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('social_media_services', function (Blueprint $table) {
             $table->id();
             $table->foreignId('sm_id')->constrained('social_media')->onDelete('cascade');
+            $table->foreignId('country_id')->constrained('countries')->onDelete('cascade');
             $table->string('engagement_name');
             $table->string('description');
             $table->integer('min_quantity');
-            $table->decimal('unit_price');
+            $table->decimal('unit_price',10,3);
             $table->timestamps();
         });
     }
