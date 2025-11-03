@@ -32,6 +32,7 @@ return new class extends Migration
             $table->enum('status',['pending','verifyed','rejected','completed','admin_review']);
             $table->foreignId('verified_by')->nullable()->constrained('users')->onDelete('set null');
             $table->text('rejection_reason')->nullable();
+            $table->text('note')->nullable();
             $table->timestamps();
         });
     }

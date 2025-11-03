@@ -33,7 +33,9 @@ class User extends Authenticatable implements JWTSubject
         'rejection_reason',
         'otp',
         'otp_expires_at',
-        'avatar'
+        'avatar',
+        'earn_token',
+        'convert_token'
     ];
 
     /**
@@ -69,6 +71,10 @@ class User extends Authenticatable implements JWTSubject
         return [
             'role'=>$this->role,
         ];
+    }
+
+    public function country(){
+        return $this->belongsTo(Countrie::class,'country_id');
     }
 
 }

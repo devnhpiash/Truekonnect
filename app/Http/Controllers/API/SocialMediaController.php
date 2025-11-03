@@ -57,7 +57,7 @@ class SocialMediaController extends Controller
     public function viewAllPlatforms()
     {
         try {
-            $platforms = SocialMedia::orderBy('name', 'asc')->paginate(10);
+            $platforms = SocialMedia::orderBy('name', 'asc')->get();
 
             return response()->json([
                 'status'  => true,

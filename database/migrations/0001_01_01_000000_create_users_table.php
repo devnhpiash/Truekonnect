@@ -32,7 +32,11 @@ return new class extends Migration
             $table->enum('status', ['active', 'banned']) ->default('active');
             $table->foreignId('referral_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('referral_code')->nullable()->unique();
-            $table->decimal('balance', 12, 2)->default(0);
+            $table->decimal('balance', 10, 2)->default(0);
+
+            $table->decimal('earn_token', 10, 2)->default(0);
+            $table->decimal('convert_token', 10, 2)->default(0);
+           
             $table->enum('withdrawal_status',[1,0])->default(0);
             $table->foreignId('country_id')->nullable()->constrained('countries')->nullOnDelete();
             $table->foreignId('verification_by')->nullable()->constrained('users')->nullOnDelete();

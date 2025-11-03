@@ -11,63 +11,121 @@ use Illuminate\Support\Facades\Validator;
 
 class CountryController extends Controller
 {
+    // public function addNewCountry(Request $request)
+    // {
+    //     try {
+    //         // Validate request
+    //         $validator = Validator::make($request->all(), [
+    //             'name'              => 'required|string|unique:countries,name',
+    //             'dial_code'         => 'required|string|unique:countries,dial_code',
+    //             'rate'              => 'required|numeric',
+    //             'currency'          => 'required|string',
+    //         ]);
+    //         $request->validate([
+    //             'flag'              => 'required|image|mimes:png,jpg,jpeg|max:2048'
+    //         ]);
+
+    //         if ($validator->fails()) {
+    //             return response()->json([
+    //                 'status'  => false,
+    //                 'message' => 'Validation failed.',
+    //                 'errors'  => $validator->errors()
+    //             ], 422);
+    //         }
+
+    //         // Handle file upload
+    //         $flagPath = null;
+    //         if ($request->hasFile('flag')) {
+    //         $file = $request->file('flag');
+    //         $extension = $file->getClientOriginalExtension();
+    //         $fileName = Str::slug($request->name) . '-' . preg_replace('/[^0-9+]/', '', $request->dial_code) . '.' . $extension;
+    //         $flagPath = $file->storeAs('country_flags', $fileName, 'public');
+    //         }
+
+    //         // Create country record
+    //         $country = Countrie::create([
+    //             'name'          => $request->name,
+    //             'dial_code'     => $request->dial_code,
+    //             'flag'          => $flagPath,
+    //             'token_rate'    => $request->rate,
+    //             'currency_code' => $$request->currency
+    //         ]);
+
+    //         return response()->json([
+    //             'status'  => true,
+    //             'message' => 'Successfully added new country.',
+    //             'data'    => $country
+    //         ], 201);
+
+    //     } catch (\Exception $e) {
+    //         // Something went wrong
+    //         return response()->json([
+    //             'status'  => false,
+    //             'message' => 'Failed to add new country.',
+    //             'error'   => $e->getMessage()
+    //         ], 500);
+    //     }
+    // }
     public function addNewCountry(Request $request)
     {
         try {
-            // Validate request
+           
             $validator = Validator::make($request->all(), [
-                'name'              => 'required|string|unique:countries,name',
-                'dial_code'         => 'required|string|unique:countries,dial_code',
-                'flag'              => 'required|image|mimes:png,jpg,jpeg|max:2048',
-                'rate'              => 'required|numeric',
-                'currency'          => 'required|string',
+                'name'       => 'required|string|unique:countries,name',
+                'dial_code'  => 'required|string|unique:countries,dial_code',
+                'rate'       => 'required|numeric',
+                'currency'   => 'required|string',
+                'flag' => 'file|mimetypes:image/jpeg,image/jpg,image/png,image/webp|max:2048',
             ]);
+            // $request->validate([
+            //     'flag' => 'required|image|mimes:png,jpg,jpeg|max:2048'
+            // ]);
 
             if ($validator->fails()) {
                 return response()->json([
                     'status'  => false,
                     'message' => 'Validation failed.',
-                    'errors'  => $validator->errors()
+                    'errors'  => $validator->errors(),
                 ], 422);
             }
 
-            // Handle file upload
+            // Upload flag
             $flagPath = null;
             if ($request->hasFile('flag')) {
-            $file = $request->file('flag');
-            $extension = $file->getClientOriginalExtension();
-            $fileName = Str::slug($request->name) . '-' . preg_replace('/[^0-9+]/', '', $request->dial_code) . '.' . $extension;
-            $flagPath = $file->storeAs('country_flags', $fileName, 'public');
+                $file = $request->file('flag');
+                $extension = $file->getClientOriginalExtension();
+                $fileName = Str::slug($request->name) . '-' . preg_replace('/[^0-9+]/', '', $request->dial_code) . '.' . $extension;
+                $flagPath = $file->storeAs('country_flags', $fileName, 'public');
             }
 
-            // Create country record
+            // Create record
             $country = Countrie::create([
                 'name'          => $request->name,
                 'dial_code'     => $request->dial_code,
                 'flag'          => $flagPath,
                 'token_rate'    => $request->rate,
-                'currency_code' => $$request->currency
+                'currency_code' => $request->currency,
             ]);
 
             return response()->json([
                 'status'  => true,
                 'message' => 'Successfully added new country.',
-                'data'    => $country
+                'data'    => $country,
             ], 201);
 
-        } catch (\Exception $e) {
-            // Something went wrong
+        } catch (\Throwable $e) {
             return response()->json([
                 'status'  => false,
                 'message' => 'Failed to add new country.',
-                'error'   => $e->getMessage()
+                'error'   => $e->getMessage(),
             ], 500);
         }
     }
+
     public function viewAllCountries()
     {
         try {
-           $countries = Countrie::orderBy('created_at', 'desc')->paginate(10);
+           $countries = Countrie::orderBy('created_at', 'desc')->get();
             return response()->json([
                 'status'  => true,
                 'message' => 'Country list retrieved successfully.',

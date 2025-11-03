@@ -16,10 +16,11 @@ return new class extends Migration
         $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
         $table->string('subject')->nullable();
         $table->longText('issue');
-        $table->json('attachments')->nullable();
-        $table->enum('status', ['pending', 'in_review', 'answered', 'closed'])->default('pending');
+        $table->string('attachments')->nullable();
+        $table->enum('status', ['pending', 'admin_review', 'answered'])->default('pending');
         $table->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();
         $table->longText('answer')->nullable();
+        $table->longText('admin_reason')->nullable();
         $table->timestamps();
     });
     }

@@ -52,14 +52,14 @@ class SocialMediaServiceController extends Controller
             ], 500);
         }
     }
-
     // View all engagements
-    public function viewAllEngagements()
+    public function viewAllEngagements($id)
     {
         try {
             $engagements = SocialMediaService::with(['socialMedia:id,name,icon_url','country:id,name,flag'])
+                ->where('sm_id',$id)
                 ->orderBy('engagement_name', 'asc')
-                ->paginate(10);
+                ->get();
 
             return response()->json([
                 'status'  => true,
